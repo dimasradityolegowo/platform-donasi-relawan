@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ActivityScheduleController;
+use App\Http\Controllers\DocumentationController;
 use App\Http\Controllers\VolunteerRegistrationController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,4 +25,8 @@ Route::middleware('role:relawan')
         // Jadwal kegiatan dari kampanye yang pendaftarannya sudah disetujui
         Route::get('/jadwal', [ActivityScheduleController::class, 'index'])
             ->name('jadwal.index');
+
+        // Galeri dokumentasi dari kampanye yang pendaftarannya sudah disetujui
+        Route::get('/galeri', [DocumentationController::class, 'index'])
+            ->name('galeri.index');
     });
