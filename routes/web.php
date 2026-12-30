@@ -93,6 +93,9 @@ Route::middleware('auth')->group(function () {
         return view('relawan');
     })->middleware('role:relawan')->name('relawan');
 
+        // Modul Relawan (Dede)
+    require __DIR__.'/relawan.php';
+
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
