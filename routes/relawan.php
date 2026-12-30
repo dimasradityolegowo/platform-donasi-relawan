@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActivityScheduleController;
 use App\Http\Controllers\VolunteerRegistrationController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,4 +20,8 @@ Route::middleware('role:relawan')
 
         Route::post('/kampanye/{campaign}/daftar', [VolunteerRegistrationController::class, 'store'])
             ->name('pendaftaran.store');
+
+        // Jadwal kegiatan dari kampanye yang pendaftarannya sudah disetujui
+        Route::get('/jadwal', [ActivityScheduleController::class, 'index'])
+            ->name('jadwal.index');
     });
