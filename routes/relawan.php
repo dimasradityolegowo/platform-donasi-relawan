@@ -60,3 +60,5 @@ Route::middleware('role:campaigner')
         Route::delete('/dokumentasi/{documentation}', [CampaignerDocumentationController::class, 'destroy'])
             ->name('dokumentasi.destroy');
     });
+
+require __DIR__.'/sertifikat.php';
