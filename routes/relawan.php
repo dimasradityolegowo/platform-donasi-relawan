@@ -49,6 +49,10 @@ Route::middleware('role:campaigner')
             ->name('jadwal.index');
         Route::post('/jadwal', [CampaignerScheduleController::class, 'store'])
             ->name('jadwal.store');
+        Route::get('/jadwal/{schedule}/edit', [CampaignerScheduleController::class, 'edit'])
+            ->name('jadwal.edit');
+        Route::put('/jadwal/{schedule}', [CampaignerScheduleController::class, 'update'])
+            ->name('jadwal.update');
         Route::delete('/jadwal/{schedule}', [CampaignerScheduleController::class, 'destroy'])
             ->name('jadwal.destroy');
 

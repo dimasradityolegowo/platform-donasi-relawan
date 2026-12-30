@@ -79,6 +79,7 @@
                         <td>{{ $s->location }}</td>
                         <td>{{ $s->starts_at->format('d M Y, H:i') }} - {{ $s->ends_at->format('d M Y, H:i') }}</td>
                         <td>
+                            <a href="{{ route('campaigner.relawan.jadwal.edit', $s) }}">Ubah</a>
                             <form method="POST" action="{{ route('campaigner.relawan.jadwal.destroy', $s) }}"
                                   onsubmit="return confirm('Hapus jadwal ini?')">
                                 @csrf @method('DELETE')

@@ -40,6 +40,36 @@ class CampaignerScheduleController extends Controller
         return back()->with('success', 'Jadwal kegiatan ditambahkan.');
     }
 
+    public function edit(ActivitySchedule $schedule)
+    {
+        $this->authorizeOwnedCampaign($schedule->campaign_id);
+
+        $campaigns = $this->ownedCampaigns();
+
+        return view('campaigner.relawan.jadwal.edit', compact('schedule', 'campaigns'));
+    }
+
+    public function update(Request $request, ActivitySchedule $schedule)
+    {
+        $this->authorizeOwnedCampaign($schedule->campaign_id);
+
+        $data = $request->validate([
+            'campaign_id' => ['required', 'integer'],
+            'title'       => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:1000'],
+            'location'    => ['required', 'string', 'max:255'],
+            'starts_at'   => ['required', 'date'],
+            'ends_at'     => ['required', 'date', 'after:starts_at'],
+        ]);
+
+        $this->authorizeOwnedCampaign($data['campaign_id']);
+
+        $schedule->update($data);
+
+        return redirect()->route('campaigner.relawan.jadwal.index')
+            ->with('success', 'Jadwal kegiatan diperbarui.');
+    }
+
     public function destroy(ActivitySchedule $schedule)
     {
         $this->authorizeOwnedCampaign($schedule->campaign_id);
