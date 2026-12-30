@@ -5,6 +5,7 @@ use App\Http\Controllers\CampaignerDocumentationController;
 use App\Http\Controllers\CampaignerRegistrationController;
 use App\Http\Controllers\CampaignerScheduleController;
 use App\Http\Controllers\DocumentationController;
+use App\Http\Controllers\VolunteerDataController;
 use App\Http\Controllers\VolunteerRegistrationController;
 use Illuminate\Support\Facades\Route;
 
@@ -43,6 +44,16 @@ Route::middleware('role:campaigner')
             ->name('pendaftaran.approve');
         Route::patch('/pendaftaran/{registration}/tolak', [CampaignerRegistrationController::class, 'reject'])
             ->name('pendaftaran.reject');
+
+        // Data relawan
+        Route::get('/data', [VolunteerDataController::class, 'index'])
+            ->name('data.index');
+        Route::get('/data/{registration}/edit', [VolunteerDataController::class, 'edit'])
+            ->name('data.edit');
+        Route::put('/data/{registration}', [VolunteerDataController::class, 'update'])
+            ->name('data.update');
+        Route::delete('/data/{registration}', [VolunteerDataController::class, 'destroy'])
+            ->name('data.destroy');
 
         // Jadwal kegiatan
         Route::get('/jadwal', [CampaignerScheduleController::class, 'index'])
